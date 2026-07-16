@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Post,
   Put,
   Query,
@@ -20,8 +21,8 @@ export class UserController {
     return this.userService.findAll(name);
   }
   @Get(':id')
-  getUserById(@Param('id') id: string) {
-    return this.userService.findOneUser(parseInt(id));
+  getUserById(@Param('id', ParseIntPipe) id: number) {
+    return this.userService.findOneUser(id);
   }
   @Post()
   createUser(@Body() createUserDto: CreateUserDto) {
